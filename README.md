@@ -1,12 +1,17 @@
 # Shuttle Strokes
 
-How to find every badminton shot in an ordinary video: **when** the shuttle was hit, and **who** hit it.
+How to find every badminton shot in an ordinary video: **when** the shuttle was hit, and **who** hit it. And how to find the court, so you know **where**.
 
-This is an algorithm, not a program. It is written in plain steps with pseudocode, so you can build it in any language and with any shuttle tracker.
+These are algorithms, not a program. They are written in plain steps with pseudocode, so you can build them in any language and with any shuttle tracker.
 
-**[Read the algorithm →](ALGORITHM.md)**
+| Guide | What it does |
+|---|---|
+| **[Finding the shots](ALGORITHM.md)** | From shuttle positions to hits, players and rallies |
+| **[Finding the court](COURT.md)** | From a picture to the camera position |
 
-## The idea
+You can use either one alone. Together they work best: the court guide gives the camera matrix that the shot guide needs for its flights.
+
+## How the shots are found
 
 The simple way to find a hit looks at one moment at a time: did the shuttle change direction here? That breaks easily. The shuttle is blurred right when it is hit, trackers lose it, and shoes, rackets and other courts look like it.
 
@@ -27,7 +32,7 @@ A weak hit can survive because the flights around it only make sense with it. A 
 |---|---|---|
 | Possible shuttle positions in each frame | Yes | A tracker such as [TrackNetV3](https://github.com/qaz812345/TrackNetV3), or simple motion detection (step 1) |
 | A box around each player | Yes | Any person detector |
-| Camera position (a 3 x 4 projection matrix) | Recommended | Court corners and net posts, marked by hand or found automatically. Without it you have to leave out the flights, and many more false hits come through |
+| Camera position (a 3 x 4 projection matrix) | Recommended | [Finding the court](COURT.md), or marks set by hand. Without it you have to leave out the flights, and many more false hits come through |
 | Sound | Optional | The video's own audio track |
 
 Check the licence of every model you use. This repository contains none.
@@ -38,18 +43,18 @@ Check the licence of every model you use. This repository contains none.
 - The hits grouped into rallies
 - With a camera matrix: the 3D flight of each shot, and a rough speed from it
 
-Not covered: finding the court, naming shots (smash, drop, clear) and precise smash speeds.
+Not covered: naming shots (smash, drop, clear) and precise smash speeds.
 
 ## Limits
 
 - Made for **singles with a camera that stands still**. In doubles, use the two sides instead of the two players for taking turns. Who of a pair hit it is harder.
-- The numbers in the guide are **starting values**. They were set by hand on a small number of phone and broadcast clips. The steps were also checked on [made-up videos](ALGORITHM.md#test-it). There is no independent benchmark on real ones yet, so test on your own.
+- The numbers in the guide are **starting values**. They were set by hand on a small number of phone and broadcast clips. The steps were also checked on [made-up videos](ALGORITHM.md#test-it) and [made-up courts](COURT.md#test-it). There is no independent benchmark on real ones yet, so test on your own.
 - One camera sees depth poorly. Speeds are estimates.
 - Fast exchanges at the net, where the tracker sees almost nothing, are the hardest part.
 
 ## Earlier work
 
-Many parts of this are known ideas, and these papers deserve the credit for them:
+Many parts of this are known ideas, and these papers deserve the credit for them. Those for the court are in [its own guide](COURT.md#earlier-work).
 
 | Work | What it already does |
 |---|---|
@@ -60,7 +65,7 @@ Many parts of this are known ideas, and these papers deserve the credit for them
 | [Birdseye](https://arxiv.org/abs/2612.20641) (2026) | Full 3D badminton rallies. Its baselines keep a hit only when no single flight explains both sides of it |
 | [Decorte et al.](https://openaccess.thecvf.com/content/CVPR2024W/CVsports/papers/Decorte_Multi-Modal_Hit_Detection_and_Positional_Analysis_in_Padel_Competitions_CVPRW_2024_paper.pdf) (2024) | Finds padel hits from sound and video together |
 
-What this guide does differently from MonoTrack:
+What the shot guide does differently from MonoTrack:
 
 - **Flights help choose the hits.** MonoTrack first picks the hits and then fits the flights. Here the quality of each flight is part of the score that picks them.
 - **No trained hit detector.** One readable score joins the turn of the shuttle (with gravity taken out), the reach of the player and the sound.

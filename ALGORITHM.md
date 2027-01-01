@@ -1,4 +1,4 @@
-# The algorithm
+# Finding the shots
 
 Build it in this order. After step 5 you have a first version that runs. Step 6 is what makes it reliable.
 
@@ -204,7 +204,7 @@ Remember for each `best[j]` which `done` it was built on. Then follow everything
 
 ## Step 6: Let real flights decide
 
-You need the camera matrix `P` (3 x 4) for this. It turns a court position in metres into a picture position.
+You need the camera matrix `P` (3 x 4) for this. It turns a court position in metres into a picture position. [Finding the court](COURT.md) shows how to get it.
 
 ### How a shuttle flies
 
