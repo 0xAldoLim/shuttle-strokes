@@ -245,7 +245,9 @@ flight(i, j) = max(-1, 0.07 * hit_by - 0.12 * missed - 0.7 * forced)
 flight(i, j) = -1 if no flight could be fitted
 ```
 
-Put this into step 5. It changes the result in three ways:
+The start speed is also the speed of the shot. [Measuring the speed](SPEED.md) shows how to make it more exact, and what to do with smashes.
+
+Put the score into step 5. It changes the result in three ways:
 
 - A **false hit** in the middle of a flight gains nothing, because one flight already explained all those points.
 - A **missed hit** costs a lot, because one flight cannot explain a path that turns back.

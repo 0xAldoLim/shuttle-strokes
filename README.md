@@ -1,6 +1,6 @@
 # Shuttle Strokes
 
-How to find every badminton shot in an ordinary video: **when** the shuttle was hit, and **who** hit it. And how to find the court, so you know **where**.
+How to find every badminton shot in an ordinary video: **when** the shuttle was hit, and **who** hit it. It also finds the court, so you know **where**, and measures **how fast** the shuttle was.
 
 These are algorithms, not a program. They are written in plain steps with pseudocode, so you can build them in any language and with any shuttle tracker.
 
@@ -8,8 +8,9 @@ These are algorithms, not a program. They are written in plain steps with pseudo
 |---|---|
 | **[Finding the shots](ALGORITHM.md)** | From shuttle positions to hits, players and rallies |
 | **[Finding the court](COURT.md)** | From a picture to the camera position |
+| **[Measuring the speed](SPEED.md)** | From a hit to the speed at the racket, and how far off it may be |
 
-You can use either one alone. Together they work best: the court guide gives the camera matrix that the shot guide needs for its flights.
+The first two also work alone. Together they work best: the court guide gives the camera matrix that the other two need for their flights.
 
 ## How the shots are found
 
@@ -41,20 +42,20 @@ Check the licence of every model you use. This repository contains none.
 
 - The time of each hit, the player who made it and where the shuttle was
 - The hits grouped into rallies
-- With a camera matrix: the 3D flight of each shot, and a rough speed from it
+- With a camera matrix: the 3D flight of each shot, and [its speed](SPEED.md) at the racket
 
-Not covered: naming shots (smash, drop, clear) and precise smash speeds.
+Not covered: naming shots (smash, drop, clear). The speed guide needs to know which shots are smashes.
 
 ## Limits
 
 - Made for **singles with a camera that stands still**. In doubles, use the two sides instead of the two players for taking turns. Who of a pair hit it is harder.
-- The numbers in the guide are **starting values**. They were set by hand on a small number of phone and broadcast clips. The steps were also checked on [made-up videos](ALGORITHM.md#test-it) and [made-up courts](COURT.md#test-it). There is no independent benchmark on real ones yet, so test on your own.
-- One camera sees depth poorly. Speeds are estimates.
+- The numbers in the guide are **starting values**. They were set by hand on a small number of phone and broadcast clips. The steps were also checked on [made-up videos](ALGORITHM.md#test-it), [made-up courts](COURT.md#test-it) and [made-up smashes](SPEED.md#test-it). There is no independent benchmark on real ones yet, so test on your own.
+- One camera sees depth poorly. Speeds are estimates, so always show how far off they may be.
 - Fast exchanges at the net, where the tracker sees almost nothing, are the hardest part.
 
 ## Earlier work
 
-Many parts of this are known ideas, and these papers deserve the credit for them. Those for the court are in [its own guide](COURT.md#earlier-work).
+Many parts of this are known ideas, and these papers deserve the credit for them. Those for the court and the speed are in their own guides.
 
 | Work | What it already does |
 |---|---|
